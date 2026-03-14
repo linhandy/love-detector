@@ -24,19 +24,27 @@ const DIFFICULTY_OPTIONS: { value: Difficulty | 'all'; label: string; icon: stri
 ]
 
 const CATEGORY_COLORS: Record<Category, string> = {
-  '忠诚度': 'bg-purple-100 text-purple-700 border-purple-200',
-  '手机隐私': 'bg-blue-100 text-blue-700 border-blue-200',
-  '感情深度': 'bg-pink-100 text-pink-700 border-pink-200',
-  '小谎言': 'bg-amber-100 text-amber-700 border-amber-200',
-  '财务诚实': 'bg-green-100 text-green-700 border-green-200',
+  '忠诚度': 'bg-white text-gray-400 border-gray-200',
+  '手机隐私': 'bg-white text-gray-400 border-gray-200',
+  '感情深度': 'bg-white text-gray-400 border-gray-200',
+  '小谎言': 'bg-white text-gray-400 border-gray-200',
+  '财务诚实': 'bg-white text-gray-400 border-gray-200',
 }
 
 const CATEGORY_COLORS_ACTIVE: Record<Category, string> = {
-  '忠诚度': 'bg-purple-600 text-white border-purple-600',
-  '手机隐私': 'bg-blue-600 text-white border-blue-600',
-  '感情深度': 'bg-pink-600 text-white border-pink-600',
-  '小谎言': 'bg-amber-500 text-white border-amber-500',
-  '财务诚实': 'bg-green-600 text-white border-green-600',
+  '忠诚度': 'bg-purple-600 text-white border-purple-600 shadow-sm shadow-purple-300',
+  '手机隐私': 'bg-blue-600 text-white border-blue-600 shadow-sm shadow-blue-300',
+  '感情深度': 'bg-pink-600 text-white border-pink-600 shadow-sm shadow-pink-300',
+  '小谎言': 'bg-amber-500 text-white border-amber-500 shadow-sm shadow-amber-300',
+  '财务诚实': 'bg-green-600 text-white border-green-600 shadow-sm shadow-green-300',
+}
+
+const CATEGORY_DOTS: Record<Category, string> = {
+  '忠诚度': '🔮',
+  '手机隐私': '📱',
+  '感情深度': '💕',
+  '小谎言': '🤥',
+  '财务诚实': '💰',
 }
 
 function SetupContent() {
@@ -153,11 +161,13 @@ function SetupContent() {
                   <button
                     key={cat}
                     onClick={() => toggleCategory(cat)}
-                    className={`px-3 py-1.5 rounded-full border text-xs font-semibold transition-all ${
+                    className={`px-3 py-1.5 rounded-full border-2 text-xs font-semibold transition-all flex items-center gap-1 ${
                       isActive ? CATEGORY_COLORS_ACTIVE[cat] : CATEGORY_COLORS[cat]
                     }`}
                   >
-                    {cat}
+                    <span>{CATEGORY_DOTS[cat]}</span>
+                    <span>{cat}</span>
+                    {isActive && <span className="text-[10px] opacity-80">✓</span>}
                   </button>
                 )
               })}
